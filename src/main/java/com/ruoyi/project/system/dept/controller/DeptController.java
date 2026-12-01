@@ -80,6 +80,7 @@ public class DeptController extends BaseController
         {
             return error("新增部门'" + dept.getDeptName() + "'失败，部门名称已存在");
         }
+        deptService.checkDeptDataScope(dept.getParentId());
         return toAjax(deptService.insertDept(dept));
     }
 
@@ -111,6 +112,7 @@ public class DeptController extends BaseController
     {
         Long deptId = dept.getDeptId();
         deptService.checkDeptDataScope(deptId);
+        deptService.checkDeptDataScope(dept.getParentId());
         if (!deptService.checkDeptNameUnique(dept))
         {
             return error("修改部门'" + dept.getDeptName() + "'失败，部门名称已存在");
@@ -180,6 +182,7 @@ public class DeptController extends BaseController
     @GetMapping(value = { "/selectDeptTree/{deptId}", "/selectDeptTree/{deptId}/{excludeId}" })
     public String selectDeptTree(@PathVariable("deptId") Long deptId, @PathVariable(value = "excludeId", required = false) Long excludeId, ModelMap mmap)
     {
+        deptService.checkDeptDataScope(deptId);
         mmap.put("dept", deptService.selectDeptById(deptId));
         mmap.put("excludeId", excludeId);
         return prefix + "/tree";

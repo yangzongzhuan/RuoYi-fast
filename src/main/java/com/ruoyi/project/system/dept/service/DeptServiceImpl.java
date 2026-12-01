@@ -360,8 +360,10 @@ public class DeptServiceImpl implements IDeptService
         {
             for (int i = 0; i < deptIds.length; i++)
             {
+                Long deptId = Convert.toLong(deptIds[i]);
+                checkDeptDataScope(deptId);
                 Dept dept = new Dept();
-                dept.setDeptId(Convert.toLong(deptIds[i]));
+                dept.setDeptId(deptId);
                 dept.setOrderNum(Convert.toInt(orderNums[i]));
                 deptMapper.updateDeptSort(dept);
             }
